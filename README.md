@@ -1,5 +1,7 @@
 # STM32F072 bare-metal tutorials
 
+[![Build](https://github.com/Aymeric-Dcn/stm32f072-baremetal-tutorials/actions/workflows/build.yml/badge.svg)](https://github.com/Aymeric-Dcn/stm32f072-baremetal-tutorials/actions/workflows/build.yml)
+
 Register-level drivers and examples for the **STM32F072RB** (NUCLEO-F072RB board), written while following **Laurent Latorre's STM32 tutorials** on [pomad.fr](https://pomad.fr/tutorials/stm32_2026). No HAL, no LL: just CMSIS headers and the reference manual.
 
 All credit for the course, the approach and the original examples goes to Laurent Latorre. This repository is my own implementation of the exercises, kept as a working code base to start future projects from.
@@ -59,3 +61,7 @@ To start a new application, copy the folder, rename the project in `.project`, a
 - Target: STM32F072RBTx, Cortex-M0, 48 MHz from the HSE bypass (ST-LINK MCO), GNU Tools for STM32.
 - The history was cleaned up when moving from the school GitLab: the startup file is the official `startup_stm32f072xb.s` from ST's CMSIS (v2.3.6) in every commit (the original mistakenly used the STM32F070xB one, so `TIM6_DAC_IRQHandler` and `DMA1_Channel4_5_6_7_IRQHandler` were never reached), and the linker script path is now relative.
 - CMSIS files are © ARM and STMicroelectronics under their own licenses (see file headers).
+
+## Build from the command line
+
+Besides STM32CubeIDE, the project builds with the GNU Arm toolchain alone: `make` produces `build/stm32f072-tutorials.elf` and `.bin`. GitHub Actions runs the same build on every push.
